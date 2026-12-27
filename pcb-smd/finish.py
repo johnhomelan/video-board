@@ -1,6 +1,6 @@
 import pcbnew, csv
 from pcbnew import FromMM as mm
-H=94.0; W=28.25
+H=83.0; W=28.25
 b=pcbnew.LoadBoard('vbcart.kicad_pcb')
 def sexp(text):
     import re
@@ -33,7 +33,7 @@ for t in b.GetTracks():
 for fp in b.GetFootprints():
     if fp.GetReference()=='J2':
         for p in fp.Pads():
-            if p.GetNumber()=='28': p.SetZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+            if p.GetNumber() in ('28','29'): p.SetZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
 pcbnew.ZONE_FILLER(b).Fill(b.Zones())
 pcbnew.SaveBoard('vbcart.kicad_pcb',b)
 pcbnew.WriteDRCReport(b,'drc.txt',pcbnew.EDA_UNITS_MILLIMETRES,True)
