@@ -3,7 +3,7 @@ from pcbnew import FromMM as mm, VECTOR2I
 L='/usr/share/kicad/footprints/'
 H=110.0; W=28.25
 nets={}
-for row in list(csv.reader(open('../netlist.csv')))[1:]:
+for row in list(csv.reader(open('../logic/netlist.csv')))[1:]:
     nets[row[0]]=[tuple(c.split('.',1)) for c in row[1].split()]
 for i in range(1,7): nets['+5V'].append((f'C{i}','1')); nets['GND'].append((f'C{i}','2'))
 J2=['A8','A13','A12','A10','D3','A11','A9','D7','D6','D5','D4','A7','A6','A5','A4','A3','A2','A1','A0','D0','D2','D1',
