@@ -2,7 +2,7 @@ import pcbnew, csv, sys
 from pcbnew import FromMM as mm, VECTOR2I
 L='/usr/share/kicad/footprints/'
 SMALL=True
-H=62.5; W=42.425
+H=61.0; W=42.425
 nets={}
 for row in list(csv.reader(open('../logic/netlist.csv')))[1:]:
     nets[row[0]]=[tuple(c.split('.',1)) for c in row[1].split()]
@@ -49,27 +49,24 @@ def res(r,x,y,v):
     q=f.Reference(); q.SetTextSize(VECTOR2I(mm(0.8),mm(0.8))); q.SetTextThickness(mm(0.15))
 PH='Connector_PinHeader_2.54mm'
 def hdr(r,n,x,y,v,rot=90,**k): return place(r,PH,f'PinHeader_{n}_P2.54mm_Vertical',x,y,rot,v,**k)
-# row 1: logic (turned 90 degrees) and the small parts
-for r,x,v in (('U1',-35.5,'74HCT04'),('U2',-23.5,'74HCT08'),('U3',-11.5,'74HCT00')): place(r,'Package_SO','SOIC-14_3.9x8.7mm_P1.27mm',x,-12.5,90,v)
-place('Q1','Package_TO_SOT_SMD','SOT-23',-4,-12.5,0,'2N7002',pins=lambda n:{'1':'G','2':'S','3':'D'}[n])
-place('C6',*CAP,2,-12.5,0,'10u')
-hdr('J3','1x02',10,-12.5,'EXT 5V')
-place('C5',*CAP,18,-12.5,0,'100n')
-# row 2: decoupling and pull-ups
-for r,x in (('C1',-38),('C2',-26),('C3',-13)): place(r,*CAP,x,-19.5,0,'100n')
-for r,x in (('R1',-33),('R2',-30),('R3',-21),('R4',-18)): res(r,x,-19.5,'10k')
-# flash socket with jumpers either side
-place('U4','Package_DIP','DIP-32_W15.24mm_Socket',0,-30.5,90,'SST39SF010A')
-place('C4',*CAP,22.7,-30.5,90,'100n'); res('R8',-24,-30.5,'10k')
-for r,n,x in (('JP1','1x03',-29),('JP2','1x03',-33.5),('JP3','1x03',-38),('JP4','1x02',26.7),('JP5','1x02',30.7)): hdr(r,n,x,-30.5,r,rot=0)
-# row 3: flash high address jumper and pull-downs, JP7, video resistors
-hdr('JP6','2x03',-35.5,-45,'JP6')
-for r,x in (('R5',-28),('R6',-25),('R7',-22)): res(r,x,-45,'10k')
-hdr('JP7','1x03',-15.5,-45,'JP7')
+J2FP=('Package_DIP','DIP-40_W15.24mm')   # VideoBeast module: castellated pads in a DIP-40 layout (0.1in pitch, 0.6in rows)
+# left column: flash socket upright; right column: VideoBeast module upright; logic and small parts between them
+place('U4','Package_DIP','DIP-32_W15.24mm_Socket',-33,-30.5,0,'SST39SF010A')
+place('J2',*J2FP,33,-35,0,'VideoBeast',pins=lambda n:J2[int(n)-1])
+for r,x,v in (('U1',-17,'74HCT04'),('U2',-4,'74HCT08'),('U3',9,'74HCT00')): place(r,'Package_SO','SOIC-14_3.9x8.7mm_P1.27mm',x,-12.5,90,v)
+for r,x in (('C1',-19.5),('C2',-5),('C3',8)): place(r,*CAP,x,-19.5,0,'100n')
+for r,x in (('R1',-15),('R2',-12),('R3',0),('R4',3)): res(r,x,-19.5,'10k')
+place('C4',*CAP,-22.8,-30.5,90,'100n'); res('R8',-22.8,-35.5,'10k')
+for r,x in (('JP1',-20),('JP2',-11),('JP3',-2)): hdr(r,'1x03',x,-26,r)
+hdr('JP4','1x02',5.5,-26,'JP4'); hdr('JP5','1x02',11.5,-26,'JP5'); hdr('JP7','1x03',19.5,-26,'JP7')
+hdr('JP6','2x03',-17,-33,'JP6')
+for r,x in (('R5',-10),('R6',-7),('R7',-4)): res(r,x,-33,'10k')
+place('Q1','Package_TO_SOT_SMD','SOT-23',3,-33,0,'2N7002',pins=lambda n:{'1':'G','2':'S','3':'D'}[n])
+place('C6',*CAP,9,-33,0,'10u')
+hdr('J3','1x02',15,-33,'EXT 5V')
+place('C5',*CAP,20.5,-33,0,'100n')
 vals=['499','1k','2k']*3+['100','100']
-for i,v in enumerate(vals): res(f'R{9+i}',-9+i*3.5,-45,v)
-# VideoBeast header stands on the right edge, pin 1 at the bottom so the video pins are at the top near the VGA socket
-place('J2',PH,'PinHeader_2x20_P2.54mm_Vertical',37.5,-35,180,'VideoBeast',pins=lambda n:J2[int(n)-1])
+for i,v in enumerate(vals): res(f'R{9+i}',-17.5+i*3.5,-45,v)
 place('J4','Connector_Dsub','DSUB-15-HD_Female_Horizontal_P2.29x1.98mm_EdgePinOffset3.03mm_Housed_MountingHolesOffset4.94mm',-4.315,-H+6.99,180,'VGA',center=False)
 missing=[k for k in pinmap if k not in used and k[0]!='J1']
 missing+= [k for k in pinmap if k[0]=='J1' and k not in used]
@@ -80,7 +77,7 @@ pts=[(-W,-H),(W,-H),(W,4.5),(W-1,5.5),(-W+1,5.5),(-W,4.5)]
 for i in range(len(pts)): seg(pts[i],pts[(i+1)%len(pts)])
 def text(t,x,y,s=1.0,layer=pcbnew.F_SilkS,mirror=False):
     o=pcbnew.PCB_TEXT(b); o.SetText(t); o.SetPosition(VECTOR2I(mm(x),mm(y))); o.SetTextSize(VECTOR2I(mm(s),mm(s))); o.SetTextThickness(mm(s*0.15)); o.SetLayer(layer); o.SetMirrored(mirror); b.Add(o)
-text('VideoBeast Acorn cartridge rev C SMD wide, J2 on side - UNTESTED',0,-18,1.0,pcbnew.B_SilkS,True)
+text('VideoBeast Acorn cartridge rev C SMD wide, DIP-40 module - UNTESTED',0,-18,1.0,pcbnew.B_SilkS,True)
 text('SMD parts on front; sockets and headers through-hole',0,-21,0.8,pcbnew.B_SilkS,True)
 text('A1',-26.5,-7.2,0.8); text('A22',26,-7.2,0.8)
 def keepout(layers):
@@ -118,6 +115,8 @@ for f in b.GetFootprints():
             else: g.SetWidth(max(g.GetWidth(),mm(0.15)))
 for g in b.GetDrawings():
     if g.GetClass()=='PCB_TEXT': g.SetTextThickness(max(g.GetTextThickness(),mm(0.15)))
+for f in b.GetFootprints():
+    if f.GetReference()=='J2': f.Reference().SetPosition(VECTOR2I(mm(33),mm(-62.8)))
 b.GetDesignSettings().m_SolderMaskExpansion=mm(0.05)
 pcbnew.SaveBoard('vbcart.kicad_pcb',b)
 assert pcbnew.ExportSpecctraDSN(b,'vbcart.dsn')

@@ -1,41 +1,41 @@
-pin,signal
-1,A8
-2,A13
-3,A12
-4,A10
-5,D3
-6,A11
-7,A9
-8,D7
-9,D6
-10,D5
-11,D4
-12,A7
-13,A6
-14,A5
-15,A4
-16,A3
-17,A2
-18,A1
-19,A0
-20,D0
-21,D2
-22,D1
-23,nCS
-24,nWE
-25,nOE
-26,nIRQ
-27,5V
-28,GND
-29,GND2
-30,R2
-31,R1
-32,R0
-33,G2
-34,G1
-35,G0
-36,B2
-37,B1
-38,B0
-39,HS
-40,VS
+pin,side,signal,note
+1,left (top to bottom),A8,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+2,left (top to bottom),A13,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+3,left (top to bottom),A12,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+4,left (top to bottom),A10,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+5,left (top to bottom),D3,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+6,left (top to bottom),A11,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+7,left (top to bottom),A9,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+8,left (top to bottom),D7,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+9,left (top to bottom),D6,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+10,left (top to bottom),D5,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+11,left (top to bottom),D4,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+12,left (top to bottom),A7,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+13,left (top to bottom),A6,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+14,left (top to bottom),A5,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+15,left (top to bottom),A4,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+16,left (top to bottom),A3,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+17,left (top to bottom),A2,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+18,left (top to bottom),A1,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+19,left (top to bottom),A0,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+20,left (top to bottom),D0,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+21,right (bottom to top),D2,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+22,right (bottom to top),D1,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+23,right (bottom to top),nCS,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+24,right (bottom to top),nWE,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+25,right (bottom to top),nOE,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+26,right (bottom to top),nIRQ,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+27,right (bottom to top),5V,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+28,right (bottom to top),GND,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+29,right (bottom to top),GND2,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+30,right (bottom to top),R2,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+31,right (bottom to top),R1,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+32,right (bottom to top),R0,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+33,right (bottom to top),G2,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+34,right (bottom to top),G1,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+35,right (bottom to top),G0,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+36,right (bottom to top),B2,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+37,right (bottom to top),B1,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+38,right (bottom to top),B0,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+39,right (bottom to top),HS,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+40,right (bottom to top),VS,PLACEHOLDER assignment: replace with the real VideoBeast pad list
