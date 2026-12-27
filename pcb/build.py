@@ -2,18 +2,17 @@ import pcbnew, csv, sys
 from pcbnew import FromMM as mm, VECTOR2I
 L='/usr/share/kicad/footprints/'
 SMALL=True
-H=100.0; W=28.25
+H=100.0; W=34.0
 nets={}
-for row in list(csv.reader(open('../logic/netlist.csv')))[1:]:
+for row in list(csv.reader(open('../netlist.csv')))[1:]:
     nets[row[0]]=[tuple(c.split('.',1)) for c in row[1].split()]
 for i in range(1,7): nets['+5V'].append((f'C{i}','1')); nets['GND'].append((f'C{i}','2'))
-J2=['A8','A13','A12','A10','D3','A11','A9','D7','D6','D5','D4','A7','A6','A5','A4','A3','A2','A1','A0','D0','D2','D1',
-    'nCS','nWE','nOE','nIRQ','5V','GND','GND2','R2','R1','R0','G2','G1','G0','B2','B1','B0','HS','VS']
+J2=['A0','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11','A12','A13','nOE','nWE','nCS','D7','D6','D5',
+    'D4','D3','D2','D1','D0','nIRQ','VS','HS','B2','B1','B0','G2','G1','G0','R2','R1','R0','PCLK','GND','5V']
 assert len(J2)==40
 pinmap={}
 for net,p in nets.items():
     for ref,pin in p: pinmap[(ref,pin)]=net
-pinmap[('J2','GND2')]='GND'
 for p in ('5','6','7','8','10','0'): pinmap[('J4',p)]='GND'
 b=pcbnew.BOARD(); ni={}
 def net(n):
@@ -50,24 +49,24 @@ def res(r,x,y,v):
     t=f.Value(); t.SetVisible(True); t.SetLayer(pcbnew.F_SilkS); t.SetPosition(VECTOR2I(mm(x),mm(y))); t.SetTextAngle(pcbnew.EDA_ANGLE(90,pcbnew.DEGREES_T)); t.SetTextSize(VECTOR2I(mm(0.85),mm(0.85))); t.SetTextThickness(mm(0.15))
 PH='Connector_PinHeader_2.54mm'
 def hdr(r,n,x,y,v,rot=90,**k): return place(r,PH,f'PinHeader_{n}_P2.54mm_Vertical',x,y,rot,v,**k)
-J2FP=('Package_DIP','DIP-40_W15.24mm')   # VideoBeast module: castellated pads in a DIP-40 layout (0.1in pitch, 0.6in rows)
+J2FP=('Package_DIP','DIP-40_W25.4mm')   # VideoBeast module: castellated pads in a DIP-40 layout (0.1in pitch, 0.6in rows)
 # two upright DIPs side by side: flash socket left, VideoBeast module right, other parts between them and below
-place('U4','Package_DIP','DIP-32_W15.24mm_Socket',-18.5,-61,180,'SST39SF010A')
-place('J2',*J2FP,18.5,-65.5,0,'VideoBeast',pins=lambda n:J2[int(n)-1])
+place('U4','Package_DIP','DIP-32_W15.24mm_Socket',-23,-61,180,'SST39SF010A')
+place('J2',*J2FP,19.2,-65.5,0,'VideoBeast',pins=lambda n:J2[int(n)-1])
 for r,x,v in (('U1',-18,'74HCT04'),('U2',0,'74HCT08'),('U3',18,'74HCT00')): place(r,'Package_DIP','DIP-14_W7.62mm_Socket',x,-16,0,v)
 for r,x in (('C1',-22),('C2',-8),('C3',6.5)): place(r,*CAP,x,-31.5,0,'100n')
 for r,x in (('R1',-17),('R2',-13.5),('R3',-2.5),('R4',1)): res(r,x,-31.5,'10k')
 place('Q1','Package_TO_SOT_THT','TO-92_Inline_Wide',13,-31.5,0,'2N7000',pins=lambda n:{'1':'S','2':'G','3':'D'}[n])
 place('C6','Capacitor_THT','CP_Radial_D5.0mm_P2.00mm',20,-31.5,0,'10u')
 res('R8',25.5,-31.5,'10k')
-for r,n,x in (('JP1','1x03',-8.5),('JP2','1x03',-5.1),('JP3','1x03',-1.7),('JP4','1x02',1.7),('JP5','1x02',5.1),('JP7','1x03',8.5)): hdr(r,n,x,-45,r,rot=0)
-hdr('JP6','2x03',-4.5,-55,'JP6')
-for r,y in (('R5',-52),('R6',-55),('R7',-58)): place(r,*RES,3.5,y,0,'10k')
+for r,n,x in (('JP1','1x03',-13.5),('JP2','1x03',-10.1),('JP3','1x03',-6.7),('JP4','1x02',-3.3),('JP5','1x02',0.1),('JP7','1x03',3.5)): hdr(r,n,x,-45,r,rot=0)
+hdr('JP6','2x03',-9.5,-55,'JP6')
+for r,y in (('R5',-52),('R6',-55),('R7',-58)): place(r,*RES,-1.5,y,0,'10k')
 vals=['499','1k','2k']*3+['100','100']
-for i,v in enumerate(vals): res(f'R{9+i}',-8.5+(i%6)*3.4,-66 if i<6 else -75.5,v)
-hdr('J3','1x02',-8.5,-86,'EXT 5V')
-place('C4',*CAP,-1.5,-86,0,'100n'); place('C5',*CAP,6,-86,0,'100n')
-place('J4','Connector_Dsub','DSUB-15-HD_Female_Horizontal_P2.29x1.98mm_EdgePinOffset3.03mm_Housed_MountingHolesOffset4.94mm',-11,-H+6.99,180,'VGA',center=False)
+for i,v in enumerate(vals): res(f'R{9+i}',-13.5+(i%6)*3.4,-66 if i<6 else -75.5,v)
+hdr('J3','1x02',-13.5,-86,'EXT 5V')
+place('C4',*CAP,-6.5,-86,0,'100n'); place('C5',*CAP,1,-86,0,'100n')
+place('J4','Connector_Dsub','DSUB-15-HD_Female_Horizontal_P2.29x1.98mm_EdgePinOffset3.03mm_Housed_MountingHolesOffset4.94mm',-13.5,-H+6.99,180,'VGA',center=False)
 missing=[k for k in pinmap if k not in used and k[0]!='J1']
 missing+= [k for k in pinmap if k[0]=='J1' and k not in used]
 assert not missing,missing

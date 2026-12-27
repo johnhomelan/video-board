@@ -1,6 +1,6 @@
 import pcbnew, csv
 from pcbnew import FromMM as mm
-H=100.0; W=28.25
+H=100.0; W=34.0
 b=pcbnew.LoadBoard('vbcart.kicad_pcb')
 def sexp(text):
     import re
@@ -32,7 +32,7 @@ for t in b.GetTracks():
     if t.GetClass()=='PCB_TRACK' and min(t.GetStart().x,t.GetEnd().x)<mm(-27.62): t.SetWidth(mm(0.19))
 for fp in b.GetFootprints():
     for p in fp.Pads():
-        if p.GetNetname()=='GND' and (fp.GetReference(),p.GetNumber()) in (('J2','28'),('J2','29'),('C3','2'),('C1','2'),('C2','2'),('C4','2'),('C5','2'),('C6','2'),('R7','2'),('U3','7')): p.SetZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
+        if p.GetNetname()=='GND' and (fp.GetReference(),p.GetNumber()) in (('J2','39'),('J3','2'),('R5','2'),('U2','7'),('C3','2'),('C1','2'),('C2','2'),('C4','2'),('C5','2'),('C6','2'),('R7','2'),('U3','7')): p.SetZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
 pcbnew.ZONE_FILLER(b).Fill(b.Zones())
 pcbnew.SaveBoard('vbcart.kicad_pcb',b)
 pcbnew.WriteDRCReport(b,'drc.txt',pcbnew.EDA_UNITS_MILLIMETRES,True)

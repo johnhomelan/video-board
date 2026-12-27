@@ -1,41 +1,41 @@
 pin,side,signal,note
-1,left (top to bottom),A8,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-2,left (top to bottom),A13,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-3,left (top to bottom),A12,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-4,left (top to bottom),A10,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-5,left (top to bottom),D3,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-6,left (top to bottom),A11,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-7,left (top to bottom),A9,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-8,left (top to bottom),D7,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-9,left (top to bottom),D6,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-10,left (top to bottom),D5,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-11,left (top to bottom),D4,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-12,left (top to bottom),A7,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-13,left (top to bottom),A6,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-14,left (top to bottom),A5,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-15,left (top to bottom),A4,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-16,left (top to bottom),A3,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-17,left (top to bottom),A2,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-18,left (top to bottom),A1,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-19,left (top to bottom),A0,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-20,left (top to bottom),D0,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-21,right (bottom to top),D2,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-22,right (bottom to top),D1,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-23,right (bottom to top),nCS,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-24,right (bottom to top),nWE,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-25,right (bottom to top),nOE,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-26,right (bottom to top),nIRQ,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-27,right (bottom to top),5V,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-28,right (bottom to top),GND,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-29,right (bottom to top),GND2,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-30,right (bottom to top),R2,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-31,right (bottom to top),R1,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-32,right (bottom to top),R0,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-33,right (bottom to top),G2,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-34,right (bottom to top),G1,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-35,right (bottom to top),G0,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-36,right (bottom to top),B2,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-37,right (bottom to top),B1,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-38,right (bottom to top),B0,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-39,right (bottom to top),HS,PLACEHOLDER assignment: replace with the real VideoBeast pad list
-40,right (bottom to top),VS,PLACEHOLDER assignment: replace with the real VideoBeast pad list
+1,left (top to bottom),A0,VideoBeast v1.1 pinout drawing; pin 1 = A0
+2,left (top to bottom),A1,VideoBeast v1.1 pinout drawing; pin 1 = A0
+3,left (top to bottom),A2,VideoBeast v1.1 pinout drawing; pin 1 = A0
+4,left (top to bottom),A3,VideoBeast v1.1 pinout drawing; pin 1 = A0
+5,left (top to bottom),A4,VideoBeast v1.1 pinout drawing; pin 1 = A0
+6,left (top to bottom),A5,VideoBeast v1.1 pinout drawing; pin 1 = A0
+7,left (top to bottom),A6,VideoBeast v1.1 pinout drawing; pin 1 = A0
+8,left (top to bottom),A7,VideoBeast v1.1 pinout drawing; pin 1 = A0
+9,left (top to bottom),A8,VideoBeast v1.1 pinout drawing; pin 1 = A0
+10,left (top to bottom),A9,VideoBeast v1.1 pinout drawing; pin 1 = A0
+11,left (top to bottom),A10,VideoBeast v1.1 pinout drawing; pin 1 = A0
+12,left (top to bottom),A11,VideoBeast v1.1 pinout drawing; pin 1 = A0
+13,left (top to bottom),A12,VideoBeast v1.1 pinout drawing; pin 1 = A0
+14,left (top to bottom),A13,VideoBeast v1.1 pinout drawing; pin 1 = A0
+15,left (top to bottom),/OE,VideoBeast v1.1 pinout drawing; pin 1 = A0
+16,left (top to bottom),/WR,VideoBeast v1.1 pinout drawing; pin 1 = A0
+17,left (top to bottom),/CS,VideoBeast v1.1 pinout drawing; pin 1 = A0
+18,left (top to bottom),D7,VideoBeast v1.1 pinout drawing; pin 1 = A0
+19,left (top to bottom),D6,VideoBeast v1.1 pinout drawing; pin 1 = A0
+20,left (top to bottom),D5,VideoBeast v1.1 pinout drawing; pin 1 = A0
+21,right (bottom to top),D4,VideoBeast v1.1 pinout drawing; pin 1 = A0
+22,right (bottom to top),D3,VideoBeast v1.1 pinout drawing; pin 1 = A0
+23,right (bottom to top),D2,VideoBeast v1.1 pinout drawing; pin 1 = A0
+24,right (bottom to top),D1,VideoBeast v1.1 pinout drawing; pin 1 = A0
+25,right (bottom to top),D0,VideoBeast v1.1 pinout drawing; pin 1 = A0
+26,right (bottom to top),/INT,VideoBeast v1.1 pinout drawing; pin 1 = A0
+27,right (bottom to top),V-SYNC,VideoBeast v1.1 pinout drawing; pin 1 = A0
+28,right (bottom to top),H-SYNC,VideoBeast v1.1 pinout drawing; pin 1 = A0
+29,right (bottom to top),B2,VideoBeast v1.1 pinout drawing; pin 1 = A0
+30,right (bottom to top),B1,VideoBeast v1.1 pinout drawing; pin 1 = A0
+31,right (bottom to top),B0,VideoBeast v1.1 pinout drawing; pin 1 = A0
+32,right (bottom to top),G2,VideoBeast v1.1 pinout drawing; pin 1 = A0
+33,right (bottom to top),G1,VideoBeast v1.1 pinout drawing; pin 1 = A0
+34,right (bottom to top),G0,VideoBeast v1.1 pinout drawing; pin 1 = A0
+35,right (bottom to top),R2,VideoBeast v1.1 pinout drawing; pin 1 = A0
+36,right (bottom to top),R1,VideoBeast v1.1 pinout drawing; pin 1 = A0
+37,right (bottom to top),R0,VideoBeast v1.1 pinout drawing; pin 1 = A0
+38,right (bottom to top),PCLK / DE-LED (unused),VideoBeast v1.1 pinout drawing; pin 1 = A0
+39,right (bottom to top),GND,VideoBeast v1.1 pinout drawing; pin 1 = A0
+40,right (bottom to top),+5V,VideoBeast v1.1 pinout drawing; pin 1 = A0

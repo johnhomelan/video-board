@@ -2,18 +2,17 @@ import pcbnew, csv, sys
 from pcbnew import FromMM as mm, VECTOR2I
 L='/usr/share/kicad/footprints/'
 SMALL=True
-H=61.0; W=42.425
+H=64.0; W=42.425
 nets={}
-for row in list(csv.reader(open('../logic/netlist.csv')))[1:]:
+for row in list(csv.reader(open('../netlist.csv')))[1:]:
     nets[row[0]]=[tuple(c.split('.',1)) for c in row[1].split()]
 for i in range(1,7): nets['+5V'].append((f'C{i}','1')); nets['GND'].append((f'C{i}','2'))
-J2=['A8','A13','A12','A10','D3','A11','A9','D7','D6','D5','D4','A7','A6','A5','A4','A3','A2','A1','A0','D0','D2','D1',
-    'nCS','nWE','nOE','nIRQ','5V','GND','GND2','R2','R1','R0','G2','G1','G0','B2','B1','B0','HS','VS']
+J2=['A0','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11','A12','A13','nOE','nWE','nCS','D7','D6','D5',
+    'D4','D3','D2','D1','D0','nIRQ','VS','HS','B2','B1','B0','G2','G1','G0','R2','R1','R0','PCLK','GND','5V']
 assert len(J2)==40
 pinmap={}
 for net,p in nets.items():
     for ref,pin in p: pinmap[(ref,pin)]=net
-pinmap[('J2','GND2')]='GND'
 for p in ('5','6','7','8','10','0'): pinmap[('J4',p)]='GND'
 b=pcbnew.BOARD(); ni={}
 def net(n):
@@ -49,25 +48,27 @@ def res(r,x,y,v):
     q=f.Reference(); q.SetTextSize(VECTOR2I(mm(0.8),mm(0.8))); q.SetTextThickness(mm(0.15))
 PH='Connector_PinHeader_2.54mm'
 def hdr(r,n,x,y,v,rot=90,**k): return place(r,PH,f'PinHeader_{n}_P2.54mm_Vertical',x,y,rot,v,**k)
-J2FP=('Package_DIP','DIP-40_W15.24mm')   # VideoBeast module: castellated pads in a DIP-40 layout (0.1in pitch, 0.6in rows)
-# left column: flash socket upright; right column: VideoBeast module upright; logic and small parts between them
+J2FP=('Package_DIP','DIP-40_W25.4mm')   # VideoBeast v1.1: 2 rows of 20 pads, 0.1in pitch, rows 1.0in apart (plus 9 optional pads on the top edge, not used)
+# flash socket upright at left, VideoBeast module upright at right, logic and small parts between
 place('U4','Package_DIP','DIP-32_W15.24mm_Socket',-33,-30.5,0,'SST39SF010A')
-place('J2',*J2FP,33,-35,0,'VideoBeast',pins=lambda n:J2[int(n)-1])
-for r,x,v in (('U1',-17,'74HCT04'),('U2',-4,'74HCT08'),('U3',9,'74HCT00')): place(r,'Package_SO','SOIC-14_3.9x8.7mm_P1.27mm',x,-12.5,90,v)
-for r,x in (('C1',-19.5),('C2',-5),('C3',8)): place(r,*CAP,x,-19.5,0,'100n')
-for r,x in (('R1',-15),('R2',-12),('R3',0),('R4',3)): res(r,x,-19.5,'10k')
+MX,MY=27.8,-34.5
+place('J2',*J2FP,MX,MY,0,'VideoBeast',pins=lambda n:J2[int(n)-1])
+for r,x,v in (('U1',-19,'74HCT04'),('U2',-6.5,'74HCT08'),('U3',6,'74HCT00')): place(r,'Package_SO','SOIC-14_3.9x8.7mm_P1.27mm',x,-12.5,90,v)
+for r,x in (('C1',-21),('C2',-7),('C3',7)): place(r,*CAP,x,-19.5,0,'100n')
+for r,x in (('R1',-16.5),('R2',-13.5),('R3',-2.5),('R4',0.5)): res(r,x,-19.5,'10k')
 place('C4',*CAP,-22.8,-30.5,90,'100n'); res('R8',-22.8,-35.5,'10k')
-for r,x in (('JP1',-20),('JP2',-11),('JP3',-2)): hdr(r,'1x03',x,-26,r)
-hdr('JP4','1x02',5.5,-26,'JP4'); hdr('JP5','1x02',11.5,-26,'JP5'); hdr('JP7','1x03',19.5,-26,'JP7')
-hdr('JP6','2x03',-17,-33,'JP6')
-for r,x in (('R5',-10),('R6',-7),('R7',-4)): res(r,x,-33,'10k')
-place('Q1','Package_TO_SOT_SMD','SOT-23',3,-33,0,'2N7002',pins=lambda n:{'1':'G','2':'S','3':'D'}[n])
-place('C6',*CAP,9,-33,0,'10u')
-hdr('J3','1x02',15,-33,'EXT 5V')
-place('C5',*CAP,20.5,-33,0,'100n')
+for r,n,x in (('JP1','1x03',-20),('JP2','1x03',-11),('JP3','1x03',-2),('JP4','1x02',5.5),('JP5','1x02',10.9)): hdr(r,n,x,-26,r)
+hdr('JP6','2x03',-17.2,-33,'JP6'); hdr('JP7','1x03',-9.5,-33,'JP7')
+for r,x in (('R5',-3),('R6',-0.5),('R7',2)): res(r,x,-33,'10k')
+place('Q1','Package_TO_SOT_SMD','SOT-23',7,-33,0,'2N7002',pins=lambda n:{'1':'G','2':'S','3':'D'}[n])
+place('C6',*CAP,11,-33,0,'10u')
+hdr('J3','1x02',-18,-40,'EXT 5V'); place('C5',*CAP,-11,-40,0,'100n')
 vals=['499','1k','2k']*3+['100','100']
-for i,v in enumerate(vals): res(f'R{9+i}',-17.5+i*3.5,-45,v)
-place('J4','Connector_Dsub','DSUB-15-HD_Female_Horizontal_P2.29x1.98mm_EdgePinOffset3.03mm_Housed_MountingHolesOffset4.94mm',-4.315,-H+6.99,180,'VGA',center=False)
+for i,v in enumerate(vals): res(f'R{9+i}',-22+i*3.3,-47,v)
+# outline of the module body (pads bounding box plus 1.4mm, including the unused top pad row) so nothing tall is put under it
+def silk_rect(x0,y0,x1,y1):
+    for a_,b_ in (((x0,y0),(x1,y0)),((x1,y0),(x1,y1)),((x1,y1),(x0,y1)),((x0,y1),(x0,y0))): seg(a_,b_,pcbnew.F_SilkS,0.15)
+place('J4','Connector_Dsub','DSUB-15-HD_Female_Horizontal_P2.29x1.98mm_EdgePinOffset3.03mm_Housed_MountingHolesOffset4.94mm',-8.0,-H+6.99,180,'VGA',center=False)
 missing=[k for k in pinmap if k not in used and k[0]!='J1']
 missing+= [k for k in pinmap if k[0]=='J1' and k not in used]
 assert not missing,missing
@@ -79,6 +80,7 @@ def text(t,x,y,s=1.0,layer=pcbnew.F_SilkS,mirror=False):
     o=pcbnew.PCB_TEXT(b); o.SetText(t); o.SetPosition(VECTOR2I(mm(x),mm(y))); o.SetTextSize(VECTOR2I(mm(s),mm(s))); o.SetTextThickness(mm(s*0.15)); o.SetLayer(layer); o.SetMirrored(mirror); b.Add(o)
 text('VideoBeast Acorn cartridge rev C SMD wide, DIP-40 module - UNTESTED',0,-18,1.0,pcbnew.B_SilkS,True)
 text('SMD parts on front; sockets and headers through-hole',0,-21,0.8,pcbnew.B_SilkS,True)
+silk_rect(MX-14.1,MY-24.13-3.94,MX+14.1,MY+24.13+1.4)
 text('A1',-26.5,-7.2,0.8); text('A22',26,-7.2,0.8)
 def keepout(layers):
     z=pcbnew.ZONE(b); z.SetIsRuleArea(True); z.SetDoNotAllowVias(True); z.SetDoNotAllowCopperPour(True); z.SetDoNotAllowTracks(False); z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False)
