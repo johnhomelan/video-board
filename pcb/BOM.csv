@@ -1,0 +1,18 @@
+refs,part,qty
+U1,74HCT04 DIP-14 (socket optional),1
+U2,74HCT08 DIP-14,1
+U3,74HCT00 DIP-14,1
+U4,SST39SF010A DIP-32 in socket,1
+Q1,2N7000 TO-92 (S-G-D; BS170 is reversed),1
+"R1-R8",10k 1/4W axial,8
+"R9 R12 R15",499R 1% axial,3
+"R10 R13 R16",1k 1% axial,3
+"R11 R14 R17",2k 1% axial,3
+"R18 R19",100R axial,2
+"C1-C5",100nF ceramic disc 5mm pitch,5
+C6,10uF radial electrolytic 2mm pitch (observe polarity),1
+J2,2x20 pin header,1
+J3 JP4 JP5,1x2 pin header,3
+JP1 JP2 JP3 JP7,1x3 pin header,4
+JP6,2x3 pin header,1
+J4,DE-15 VGA female right-angle (3.03mm pin offset footprint),1
