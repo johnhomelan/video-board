@@ -15,4 +15,4 @@ J3 JP4 JP5,1x2 pin header,3
 JP1 JP2 JP3 JP7,1x3 pin header,4
 JP6,2x3 pin header,1
 J4,DE-15 VGA female right-angle (3.03mm pin offset footprint),1
-J2,VideoBeast module soldered on its castellated pads (DIP-40 layout: 2 rows of 20 at 0.1in pitch and 0.6in row spacing; assumed from the module description),1
+J2,VideoBeast module soldered on its castellated pads (VideoBeast v1.1, DIP-40 layout: 2 rows of 20 at 0.1in pitch and 1.0in row spacing; pin 1 = A0),1

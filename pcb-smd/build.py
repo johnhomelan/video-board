@@ -4,7 +4,7 @@ L='/usr/share/kicad/footprints/'
 SMALL=True
 H=76.5; W=34.0
 nets={}
-for row in list(csv.reader(open('../netlist.csv')))[1:]:
+for row in list(csv.reader(open('../logic/netlist.csv')))[1:]:
     nets[row[0]]=[tuple(c.split('.',1)) for c in row[1].split()]
 for i in range(1,7): nets['+5V'].append((f'C{i}','1')); nets['GND'].append((f'C{i}','2'))
 J2=['A0','A1','A2','A3','A4','A5','A6','A7','A8','A9','A10','A11','A12','A13','nOE','nWE','nCS','D7','D6','D5',
@@ -75,7 +75,7 @@ pts=[(-W,-H),(W,-H),(W,4.5),(W-1,5.5),(-W+1,5.5),(-W,4.5)]
 for i in range(len(pts)): seg(pts[i],pts[(i+1)%len(pts)])
 def text(t,x,y,s=1.0,layer=pcbnew.F_SilkS,mirror=False):
     o=pcbnew.PCB_TEXT(b); o.SetText(t); o.SetPosition(VECTOR2I(mm(x),mm(y))); o.SetTextSize(VECTOR2I(mm(s),mm(s))); o.SetTextThickness(mm(s*0.15)); o.SetLayer(layer); o.SetMirrored(mirror); b.Add(o)
-text('VideoBeast Acorn cartridge rev C SMD wide, DIP-40 module - UNTESTED',0,-18,1.0,pcbnew.B_SilkS,True)
+text('VideoBeast Acorn cartridge rev D SMD narrow - UNTESTED',0,-18,1.0,pcbnew.B_SilkS,True)
 text('SMD parts on front; sockets and headers through-hole',0,-21,0.8,pcbnew.B_SilkS,True)
 text('A1',-26.5,-7.2,0.8); text('A22',26,-7.2,0.8)
 def keepout(layers):

@@ -2700,7 +2700,7 @@
     (stroke (width 0.1) (type default)) (layer "Edge.Cuts") (tstamp 629dd7cb-ad8c-4e0e-83d6-96bea50bd679))
   (gr_line (start -42.425 4.5) (end -42.425 -64)
     (stroke (width 0.1) (type default)) (layer "Edge.Cuts") (tstamp 6d45a00a-31fc-471e-a193-ce4f02313f24))
-  (gr_text "VideoBeast Acorn cartridge rev C SMD wide, DIP-40 module - UNTESTED" (at 0 -18) (layer "B.SilkS") (tstamp c90c0562-a59f-4122-84b9-a3c07ec684c0)
+  (gr_text "VideoBeast Acorn cartridge rev D SMD wide - UNTESTED" (at 0 -18) (layer "B.SilkS") (tstamp c90c0562-a59f-4122-84b9-a3c07ec684c0)
     (effects (font (size 1 1) (thickness 0.15)) (justify mirror))
   )
   (gr_text "SMD parts on front; sockets and headers through-hole" (at 0 -21) (layer "B.SilkS") (tstamp f4a3a18f-29eb-4ad5-a752-b2d992557800)

@@ -38,7 +38,7 @@ pcbnew.SaveBoard('vbcart.kicad_pcb',b)
 pcbnew.WriteDRCReport(b,'drc.txt',pcbnew.EDA_UNITS_MILLIMETRES,True)
 # netlist comparison
 want={}
-for row in list(csv.reader(open('../netlist.csv')))[1:]:
+for row in list(csv.reader(open('../logic/netlist.csv')))[1:]:
     for c in row[1].split():
         r,p=c.split('.',1); want[(r,p)]=row[0]
 J2=open('build.py').read().split('J2=[')[1].split(']')[0].replace("'","").replace('\n','').replace(' ','').split(',')
