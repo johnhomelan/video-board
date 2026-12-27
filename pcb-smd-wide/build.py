@@ -1,0 +1,121 @@
+import pcbnew, csv, sys
+from pcbnew import FromMM as mm, VECTOR2I
+L='/usr/share/kicad/footprints/'
+SMALL=True
+H=70.0; W=42.425
+nets={}
+for row in list(csv.reader(open('../logic/netlist.csv')))[1:]:
+    nets[row[0]]=[tuple(c.split('.',1)) for c in row[1].split()]
+for i in range(1,7): nets['+5V'].append((f'C{i}','1')); nets['GND'].append((f'C{i}','2'))
+J2=['A8','A13','A12','A10','D3','A11','A9','D7','D6','D5','D4','A7','A6','A5','A4','A3','A2','A1','A0','D0','D2','D1',
+    'nCS','nWE','nOE','nIRQ','5V','GND','GND2','R2','R1','R0','G2','G1','G0','B2','B1','B0','HS','VS']
+assert len(J2)==40
+pinmap={}
+for net,p in nets.items():
+    for ref,pin in p: pinmap[(ref,pin)]=net
+pinmap[('J2','GND2')]='GND'
+for p in ('5','6','7','8','10','0'): pinmap[('J4',p)]='GND'
+b=pcbnew.BOARD(); ni={}
+def net(n):
+    if n not in ni: ni[n]=pcbnew.NETINFO_ITEM(b,n); b.Add(ni[n])
+    return ni[n]
+used=set()
+def place(ref,lib,name,x,y,rot=0,val='',pins=None,center=True,libdir=None):
+    f=pcbnew.FootprintLoad(libdir or L+lib+'.pretty',name); assert f,name
+    f.SetReference(ref); f.SetValue(val); b.Add(f)
+    f.SetOrientationDegrees(rot); f.SetPosition(VECTOR2I(0,0))
+    if center:
+        bb=None
+        for p in f.Pads():
+            r=p.GetBoundingBox()
+            if bb is None: bb=r
+            else: bb.Merge(r)
+        c=bb.GetCenter(); f.SetPosition(VECTOR2I(mm(x)-c.x,mm(y)-c.y))
+    else: f.SetPosition(VECTOR2I(mm(x),mm(y)))
+    for p in f.Pads():
+        num=p.GetNumber(); key=pins(num) if pins else num
+        if (ref,key) in pinmap: p.SetNet(net(pinmap[(ref,key)])); used.add((ref,key))
+    f.Value().SetVisible(False)
+    return f
+j1=place('J1',None,'acorn_electron_cartridge_edge_connector',0,0,center=False,libdir='acorn.pretty')
+for g in list(j1.GraphicalItems()): j1.Remove(g)
+j1.Reference().SetVisible(False)
+for p in j1.Pads():   # PCBWay: fingers >=1mm from bottom edge, ~1mm from sides
+    c=p.GetPosition(); p.SetSize(VECTOR2I(mm(1.15),mm(10.0))); p.SetPosition(VECTOR2I(c.x,mm(-0.5))); p.SetPos0(VECTOR2I(c.x,mm(-0.5)))
+RES=('Resistor_SMD','R_0603_1608Metric')
+CAP=('Capacitor_SMD','C_0805_2012Metric')
+def res(r,x,y,v):
+    f=place(r,*RES,x,y,90,v)
+    q=f.Reference(); q.SetTextSize(VECTOR2I(mm(0.8),mm(0.8))); q.SetTextThickness(mm(0.15))
+PH='Connector_PinHeader_2.54mm'
+def hdr(r,n,x,y,v,rot=90,**k): return place(r,PH,f'PinHeader_{n}_P2.54mm_Vertical',x,y,rot,v,**k)
+# row 1: logic and the small parts on the right
+for r,x,v in (('U1',-36,'74HCT04'),('U2',-20,'74HCT08'),('U3',-4,'74HCT00')): place(r,'Package_SO','SOIC-14_3.9x8.7mm_P1.27mm',x,-13.5,0,v)
+place('Q1','Package_TO_SOT_SMD','SOT-23',12,-13.5,0,'2N7002',pins=lambda n:{'1':'G','2':'S','3':'D'}[n])
+place('C6',*CAP,20,-13.5,0,'10u')
+hdr('J3','1x02',30,-13.5,'EXT 5V')
+place('C5',*CAP,38,-13.5,0,'100n')
+# row 2: decoupling and pull-ups
+for r,x in (('C1',-38),('C2',-20),('C3',-4)): place(r,*CAP,x,-21.5,0,'100n')
+for r,x in (('R1',-32),('R2',-28),('R3',-12),('R4',-8)): res(r,x,-21.5,'10k')
+# flash socket with the jumpers either side
+place('U4','Package_DIP','DIP-32_W15.24mm_Socket',0,-33.5,90,'SST39SF010A')
+place('C4',*CAP,24.5,-33.5,90,'100n'); res('R8',-24.5,-33.5,'10k')
+for r,n,x in (('JP1','1x03',-29.5),('JP2','1x03',-34.5),('JP3','1x03',-39.5),('JP4','1x02',29.5),('JP5','1x02',34.5),('JP7','1x03',39.5)): hdr(r,n,x,-33.5,r,rot=0)
+# row 3: flash high address jumper and pull-downs, video resistors
+hdr('JP6','2x03',-36,-47.5,'JP6')
+for r,x in (('R5',-28),('R6',-24),('R7',-20)): res(r,x,-47.5,'10k')
+vals=['499','1k','2k']*3+['100','100']
+for i,v in enumerate(vals): res(f'R{9+i}',-13+i*3.8,-47.5,v)
+place('J2',PH,'PinHeader_2x20_P2.54mm_Vertical',0,-56,90,'VideoBeast',pins=lambda n:J2[int(n)-1])
+place('J4','Connector_Dsub','DSUB-15-HD_Female_Horizontal_P2.29x1.98mm_EdgePinOffset3.03mm_Housed_MountingHolesOffset4.94mm',-4.315,-H+6.99,180,'VGA',center=False)
+missing=[k for k in pinmap if k not in used and k[0]!='J1']
+missing+= [k for k in pinmap if k[0]=='J1' and k not in used]
+assert not missing,missing
+def seg(a,c,layer=pcbnew.Edge_Cuts,w=0.1):
+    s=pcbnew.PCB_SHAPE(b); s.SetShape(pcbnew.SHAPE_T_SEGMENT); s.SetStart(VECTOR2I(mm(a[0]),mm(a[1]))); s.SetEnd(VECTOR2I(mm(c[0]),mm(c[1]))); s.SetLayer(layer); s.SetWidth(mm(w)); b.Add(s)
+pts=[(-W,-H),(W,-H),(W,4.5),(W-1,5.5),(-W+1,5.5),(-W,4.5)]
+for i in range(len(pts)): seg(pts[i],pts[(i+1)%len(pts)])
+def text(t,x,y,s=1.0,layer=pcbnew.F_SilkS,mirror=False):
+    o=pcbnew.PCB_TEXT(b); o.SetText(t); o.SetPosition(VECTOR2I(mm(x),mm(y))); o.SetTextSize(VECTOR2I(mm(s),mm(s))); o.SetTextThickness(mm(s*0.15)); o.SetLayer(layer); o.SetMirrored(mirror); b.Add(o)
+text('VideoBeast Acorn cartridge rev C SMD wide - UNTESTED',0,-18,1.0,pcbnew.B_SilkS,True)
+text('SMD parts on front; sockets and headers through-hole',0,-21,0.8,pcbnew.B_SilkS,True)
+text('A1',-26.5,-7.2,0.8); text('A22',26,-7.2,0.8)
+def keepout(layers):
+    z=pcbnew.ZONE(b); z.SetIsRuleArea(True); z.SetDoNotAllowVias(True); z.SetDoNotAllowCopperPour(True); z.SetDoNotAllowTracks(False); z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False)
+    ls=pcbnew.LSET(); ls.AddLayer(pcbnew.F_Cu); ls.AddLayer(pcbnew.B_Cu); z.SetLayerSet(ls)
+    o=z.Outline(); o.NewOutline()
+    for p in ((-W,-6.55),(W,-6.55),(W,5.5),(-W,5.5)): o.Append(mm(p[0]),mm(p[1]))
+    b.Add(z)
+keepout(None)
+# keep tracks 0.9mm off the side and top edges (PCBWay 0.5mm copper to edge, with margin for track width)
+for pts in (((-W,-H),(-W+0.9,-H),(-W+0.9,-6.6),(-W,-6.6)),((W-0.9,-H),(W,-H),(W,-6.6),(W-0.9,-6.6)),((-W,-H),(W,-H),(W,-H+0.9),(-W,-H+0.9))):
+    z=pcbnew.ZONE(b); z.SetIsRuleArea(True); z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True); z.SetDoNotAllowCopperPour(False); z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False)
+    ls=pcbnew.LSET(); ls.AddLayer(pcbnew.F_Cu); ls.AddLayer(pcbnew.B_Cu); z.SetLayerSet(ls); o=z.Outline(); o.NewOutline()
+    for p in pts: o.Append(mm(p[0]),mm(p[1]))
+    b.Add(z)
+# no tracks passing between fingers: rule areas in every gap and beyond the end fingers
+xs=[-26.67+2.54*i for i in range(22)]
+FW=27.6
+gaps=[(-FW,xs[0]-0.7)]+[(x+0.7,x+1.84) for x in xs[:-1]]+[(xs[-1]+0.7,FW)]
+for x0,x1 in gaps:
+    z=pcbnew.ZONE(b); z.SetIsRuleArea(True); z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True); z.SetDoNotAllowCopperPour(True); z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False)
+    ls=pcbnew.LSET(); ls.AddLayer(pcbnew.F_Cu); ls.AddLayer(pcbnew.B_Cu); z.SetLayerSet(ls); o=z.Outline(); o.NewOutline()
+    for p in ((x0,-5.3),(x1,-5.3),(x1,5.5),(x0,5.5)): o.Append(mm(p[0]),mm(p[1]))
+    b.Add(z)
+ds=b.GetDesignSettings(); nc=ds.m_NetSettings.m_DefaultNetClass
+nc.SetTrackWidth(mm(0.25)); nc.SetClearance(mm(0.2)); nc.SetViaDiameter(mm(0.6)); nc.SetViaDrill(mm(0.3))
+# continuous mask opening over the fingers, both sides
+for layer in (pcbnew.F_Mask,pcbnew.B_Mask):
+    r=pcbnew.PCB_SHAPE(b); r.SetShape(pcbnew.SHAPE_T_RECT); r.SetStart(VECTOR2I(mm(-FW),mm(-5.55))); r.SetEnd(VECTOR2I(mm(FW),mm(5.5))); r.SetFilled(True); r.SetWidth(0); r.SetLayer(layer); b.Add(r)
+# silkscreen strokes >= 0.15mm
+for f in b.GetFootprints():
+    for g in list(f.GraphicalItems())+[f.Reference(),f.Value()]:
+        if g.GetLayer() in (pcbnew.F_SilkS,pcbnew.B_SilkS):
+            if hasattr(g,'GetTextThickness'): g.SetTextThickness(max(g.GetTextThickness(),mm(0.15)))
+            else: g.SetWidth(max(g.GetWidth(),mm(0.15)))
+for g in b.GetDrawings():
+    if g.GetClass()=='PCB_TEXT': g.SetTextThickness(max(g.GetTextThickness(),mm(0.15)))
+b.GetDesignSettings().m_SolderMaskExpansion=mm(0.05)
+pcbnew.SaveBoard('vbcart.kicad_pcb',b)
+assert pcbnew.ExportSpecctraDSN(b,'vbcart.dsn')

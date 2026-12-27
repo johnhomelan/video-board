@@ -5,3 +5,4 @@ design.py    : netlist source and decode simulation
                for the first 16K of the flash
 ../pcb       : through-hole variant. KiCad 7 board, Gerbers (gerbers_revC), BOM and J2 pinout
 ../pcb-smd   : surface mount variant, 56.5 x 88.5 mm (0603/0805, SOIC-14, SOT-23)
+../pcb-smd-wide: surface mount, 84.85 x 75.5 mm (full cartridge width, shortest)
