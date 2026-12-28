@@ -1,5 +1,5 @@
 VideoBeast Acorn cartridge PCB, surface mount, narrow - UNTESTED
-Board 68.1 x 82.1 mm including the 5.5 mm finger area, 2 layers, 1.6 mm.
+Board 68.1 x 82.6 mm including the 5.5 mm finger area, 2 layers, 1.6 mm.
 Parts: 0603 resistors, 0805 capacitors, SOIC-14 logic, SOT-23 2N7002.
 Still through-hole: flash socket (U4), headers, VGA socket.
 The VideoBeast v1.1 module (castellated, DIP-40 layout: 2 rows of 20 pads, 0.1 in pitch, rows 1.0 in apart,

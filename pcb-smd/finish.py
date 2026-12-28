@@ -1,6 +1,6 @@
 import pcbnew, csv
 from pcbnew import FromMM as mm
-H=76.5; W=34.0
+H=77.0; W=34.0
 b=pcbnew.LoadBoard('vbcart.kicad_pcb')
 def sexp(text):
     import re

@@ -66,7 +66,7 @@ vals=['499','1k','2k']*3+['100','100']
 for i,v in enumerate(vals): res(f'R{9+i}',-13.5+(i%6)*3.4,-66 if i<6 else -75.5,v)
 hdr('J3','1x02',-13.5,-86,'EXT 5V')
 place('C4',*CAP,-6.5,-86,0,'100n'); place('C5',*CAP,1,-86,0,'100n')
-place('J4','Connector_Dsub','DSUB-15-HD_Female_Horizontal_P2.29x1.98mm_EdgePinOffset3.03mm_Housed_MountingHolesOffset4.94mm',-13.5,-H+6.99,180,'VGA',center=False)
+place('J4','Connector_Dsub','DSUB-15-HD_Female_Horizontal_P2.29x1.98mm_EdgePinOffset3.03mm_Housed_MountingHolesOffset4.94mm',-16.5,-H+6.99,180,'VGA',center=False)
 missing=[k for k in pinmap if k not in used and k[0]!='J1']
 missing+= [k for k in pinmap if k[0]=='J1' and k not in used]
 assert not missing,missing
